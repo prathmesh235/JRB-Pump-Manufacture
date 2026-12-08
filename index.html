@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JRB Pump Manufacture — BCA Motorwala | Agricultural Motors & Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-alt: #F3EFEA;
+      --text: #1B241E;
+      --muted: #5A655E;
+      --accent: #1E5631;
+      --accent-dark: #143D22;
+      --highlight: #D97706;
+      --border: #E5DFD6;
+      --whatsapp: #25D366;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      line-height: 1.15;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5vw, 4.1rem);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 26px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 18px 40px rgba(27, 36, 30, 0.06);
+    }
+
+    .creator-badge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .creator-badge h3 {
+      font-size: 1.65rem;
+    }
+
+    .pill {
+      background: #E8F5E9;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      padding: 14px 10px;
+      border-radius: 14px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+
+    .stat-box span {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .social-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Ticker */
+    .ticker {
+      background: var(--accent);
+      color: #fff;
+      padding: 13px 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      max-width: 620px;
+      margin-bottom: 42px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+      border-color: var(--accent);
+    }
+
+    .card-num {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--highlight);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .service-card h3 {
+      font-size: 1.55rem;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .card-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* About Section */
+    .about-box {
+      background: var(--surface-alt);
+      border-radius: 24px;
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+      border: 1px solid var(--border);
+    }
+
+    .marathi-quote {
+      margin-top: 18px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    .video-topics {
+      background: var(--surface);
+      padding: 24px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .video-topics h4 {
+      margin-bottom: 14px;
+      font-size: 1rem;
+    }
+
+    .topic-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .topic-item:last-child {
+      border-bottom: none;
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .step-card span {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--accent);
+      background: #E8F5E9;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Contact & WhatsApp Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .info-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 16px 20px;
+      border-radius: 14px;
+    }
+
+    .info-item small {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .info-item a, .info-item strong {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.04);
+    }
+
+    .form-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .form-card > p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      background: var(--whatsapp);
+      color: #0B2E16;
+      font-size: 1rem;
+      padding: 14px;
+      margin-top: 6px;
+    }
+
+    .btn-whatsapp:hover {
+      background: #20BD5A;
+    }
+
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 84px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Floating Bar */
+    .floating-bar {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      display: flex;
+      gap: 10px;
+      z-index: 99;
+    }
+
+    .float-btn {
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+
+    .float-call {
+      background: var(--text);
+      color: #fff;
+    }
+
+    .float-wa {
+      background: var(--whatsapp);
+      color: #0B2E16;
+    }
+
+    @media (max-width: 880px) {
+      .hero-grid, .about-box, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .services-grid, .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="brand-icon">⚡</div>
+        <div class="brand-text">
+          <strong>JRB Pump Manufacture</strong>
+          <span>BCA MOTORWALA • @VLOGERR_RUSHI</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#about">About & Videos</a>
+        <a href="#process">How it works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a href="#contact" class="btn btn-primary">Ask on WhatsApp ↗</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">⚡ SHETKARYANSATHI MOTOR MAHITI • MAHARASHTRA</span>
+        <h1>Reliable Pumps. <em>Trusted Guidance.</em></h1>
+        <p>
+          <strong>JRB Pump Manufacture</strong> & <strong>BCA Motorwala (@vlogerr_rushi)</strong> — helping farmers across Maharashtra with heavy-duty agricultural pumps, motor rewinding, starter panels, and practical Marathi repair guides.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Send Inquiry on WhatsApp ↗</a>
+          <a href="#services" class="btn btn-outline">Explore Services ↓</a>
+        </div>
+
+        <div class="hero-tags">
+          <span>⚡ JRB Pump Manufacture</span>
+          <span>🔧 Rewinding & Repair</span>
+          <span>🚜 Farmer Pump Guide</span>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="creator-badge">
+          <div>
+            <small style="color: var(--muted); font-weight: 600;">DIGITAL CREATOR & MANUFACTURER</small>
+            <h3>@vlogerr_rushi</h3>
+          </div>
+          <span class="pill">🌺 श्री स्वामी समर्थ</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <strong>43.4K+</strong>
+            <span>Insta Family</span>
+          </div>
+          <div class="stat-box">
+            <strong>312+</strong>
+            <span>Motor Videos</span>
+          </div>
+          <div class="stat-box">
+            <strong>100%</strong>
+            <span>Marathi Guide</span>
+          </div>
+        </div>
+
+        <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 16px;">
+          Watch step-by-step motor repair, starter panel wiring, and borewell pump tips on Instagram & YouTube.
+        </p>
+
+        <div class="social-row">
+          <a href="https://www.instagram.com/vlogerr_rushi" target="_blank" class="btn btn-outline">Instagram ↗</a>
+          <a href="https://www.youtube.com/channel/UC-1zde2idil8mb8-mnkSJnw" target="_blank" class="btn btn-primary">YouTube ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ticker -->
+  <div class="ticker">
+    JRB PUMP MANUFACTURE &nbsp;✦&nbsp; MOTOR REWINDING &nbsp;✦&nbsp; STARTER PANELS &nbsp;✦&nbsp; PUMP REPAIR &nbsp;✦&nbsp; BRAND PROMOTIONS
+  </div>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">WHAT WE DO</span>
+        <h2>Powering farms with <em>dependable motors.</em></h2>
+        <p>From manufacturing durable agricultural pumps to solving everyday motor faults on video, here is how we help farmers and agri-brands.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <span class="card-num">01 ⚡</span>
+          <h3>JRB Pump Manufacturing</h3>
+          <p>High-efficiency submersible and monoblock agricultural pumps built for long-lasting performance in Indian farm conditions.</p>
+          <a href="#contact" class="card-link">Enquire about pumps ↗</a>
+        </div>
+
+        <div class="service-card">
+          <span class="card-num">02 🔧</span>
+          <h3>Motor Rewinding & Servicing</h3>
+          <p>Precision copper winding, bearing replacement, and full overhauling for single-phase and three-phase farm motors.</p>
+          <a href="#contact" class="card-link">Book motor repair ↗</a>
+        </div>
+
+        <div class="service-card">
+          <span class="card-num">03 🎛️</span>
+          <h3>Starter & Auto-Switch Panels</h3>
+          <p>Safe, reliable control panels, auto-switches, and voltage protection setups to prevent motor burnouts.</p>
+          <a href="#contact" class="card-link">Get panel details ↗</a>
+        </div>
+
+        <div class="service-card">
+          <span class="card-num">04 💧</span>
+          <h3>Pump Selection & Borewell Guide</h3>
+          <p>Expert consultation on choosing the right HP motor, head size, and cable gauge according to your borewell or well depth.</p>
+          <a href="#contact" class="card-link">Ask for guidance ↗</a>
+        </div>
+
+        <div class="service-card">
+          <span class="card-num">05 🎥</span>
+          <h3>Farmer Video Tutorials</h3>
+          <p>Simple Marathi reels and YouTube videos explaining motor troubleshooting, starter wiring, and maintenance tips.</p>
+          <a href="https://www.youtube.com/channel/UC-1zde2idil8mb8-mnkSJnw" target="_blank" class="card-link">Watch videos ↗</a>
+        </div>
+
+        <div class="service-card">
+          <span class="card-num">06 📢</span>
+          <h3>Agri-Brand Collaborations</h3>
+          <p>Promote your agricultural tools, pipes, cables, or farming products directly to 43.4K+ engaged farmers across Maharashtra.</p>
+          <a href="#contact" class="card-link">Collaborate with us ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Content Hub -->
+  <section id="about" style="padding-top: 10px;">
+    <div class="container">
+      <div class="about-box">
+        <div>
+          <span class="eyebrow">ABOUT BCA MOTORWALA</span>
+          <h2 class="serif" style="font-size: 2.5rem; margin-bottom: 14px;">Tech mindset meets <em>ground-level farming experience.</em></h2>
+          <p style="color: var(--muted);">
+            Combining a BCA background with hands-on manufacturing at <strong>JRB Pump Manufacture</strong>, Rushi bridges the gap between technical motor engineering and practical farming needs. Whether you need a new pump, a quick repair tip, or brand promotion, you get honest advice in simple Marathi.
+          </p>
+          <div class="marathi-quote">
+            "शेतकऱ्यांसाठी योग्य मोटर माहिती — योग्य सल्ला, मजबूत काम!"
+          </div>
+        </div>
+
+        <div class="video-topics">
+          <h4>🔥 Popular Topics on @vlogerr_rushi</h4>
+          <div class="topic-item">
+            <span>⚡ Motor जळू नये म्हणून काय काळजी घ्यावी?</span>
+            <a href="https://www.instagram.com/vlogerr_rushi" target="_blank" style="color: var(--accent); font-weight: 600;">Watch ↗</a>
+          </div>
+          <div class="topic-item">
+            <span>🎛️ Starter Panel & Auto-Switch Connection</span>
+            <a href="https://www.instagram.com/vlogerr_rushi" target="_blank" style="color: var(--accent); font-weight: 600;">Watch ↗</a>
+          </div>
+          <div class="topic-item">
+            <span>💧 Borewell साठी किती HP ची मोटर निवडावी?</span>
+            <a href="https://www.youtube.com/channel/UC-1zde2idil8mb8-mnkSJnw" target="_blank" style="color: var(--accent); font-weight: 600;">Watch ↗</a>
+          </div>
+          <div class="topic-item">
+            <span>🔧 Winding & Submersible Testing Tips</span>
+            <a href="https://www.youtube.com/channel/UC-1zde2idil8mb8-mnkSJnw" target="_blank" style="color: var(--accent); font-weight: 600;">Watch ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="process">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">SIMPLE FROM START TO FINISH</span>
+        <h2>How it <em>works.</em></h2>
+        <p>Three quick steps to get pump pricing, technical advice, or collaboration details on WhatsApp.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span>STEP 01</span>
+          <h3>Share your requirement</h3>
+          <p>Fill out the form below with your name, village/city, and whether you need a JRB pump, repair help, or brand promotion.</p>
+        </div>
+
+        <div class="step-card">
+          <span>STEP 02</span>
+          <h3>Direct WhatsApp chat</h3>
+          <p>Your details automatically format into a clean WhatsApp message ready to send directly to +91 8055 39 4747.</p>
+        </div>
+
+        <div class="step-card">
+          <span>STEP 03</span>
+          <h3>Get solution & quote</h3>
+          <p>Receive personalized motor recommendations, pricing, or campaign details quickly on your phone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & WhatsApp Form -->
+  <section id="contact" style="padding-top: 10px;">
+    <div class="container contact-grid">
+      <div>
+        <span class="eyebrow">GET IN TOUCH</span>
+        <h2 class="serif" style="font-size: 2.7rem; margin-bottom: 12px;">Let’s discuss your <em>motor requirement.</em></h2>
+        <p style="color: var(--muted);">
+          Have a question about JRB pumps, motor rewinding, or paid promotion on Instagram & YouTube? Send a direct message below.
+        </p>
+
+        <div class="info-list">
+          <div class="info-item">
+            <small>📞 Call or WhatsApp</small>
+            <a href="tel:+918055394747">+91 8055 39 4747</a>
+          </div>
+
+          <div class="info-item">
+            <small>🏭 Business</small>
+            <strong>JRB Pump Manufacture</strong>
+          </div>
+
+          <div class="info-item">
+            <small>📍 Location</small>
+            <strong>Maharashtra, India</strong>
+          </div>
+
+          <div class="info-item">
+            <small>📱 Instagram & YouTube</small>
+            <a href="https://www.instagram.com/vlogerr_rushi" target="_blank">@vlogerr_rushi (43.4K+ Followers) ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mauli Events Style Pre-filled WhatsApp Form -->
+      <div class="form-card">
+        <h3>Send details on WhatsApp</h3>
+        <p>Fill in your details below — we’ll prepare a ready message you can send directly on WhatsApp.</p>
+
+        <form id="whatsappForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="userName">Your Name *</label>
+              <input type="text" id="userName" placeholder="e.g. Prathmesh Panmand" required />
+            </div>
+
+            <div class="form-group">
+              <label for="userLocation">Village / City *</label>
+              <input type="text" id="userLocation" placeholder="e.g. Pune / Ahmednagar" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="serviceType">Requirement Type *</label>
+              <select id="serviceType" required>
+                <option value="New JRB Pump Inquiry">New JRB Pump Inquiry</option>
+                <option value="Motor Rewinding / Repair">Motor Rewinding / Repair</option>
+                <option value="Starter / Auto-Switch Panel">Starter / Auto-Switch Panel</option>
+                <option value="Pump Selection / Technical Guide">Pump Selection / Technical Guide</option>
+                <option value="Instagram / YouTube Brand Promotion">Instagram / YouTube Brand Promotion</option>
+                <option value="Other Inquiry">Other Inquiry</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="motorSpec">Motor HP / Phase (Optional)</label>
+              <select id="motorSpec">
+                <option value="Not sure / Need advice">Not sure / Need advice</option>
+                <option value="1 HP - 2 HP (Single Phase)">1 HP – 2 HP (Single Phase)</option>
+                <option value="3 HP - 5 HP (Three Phase)">3 HP – 5 HP (Three Phase)</option>
+                <option value="7.5 HP - 10 HP+ (Heavy Duty)">7.5 HP – 10 HP+ (Heavy Duty)</option>
+                <option value="Brand Collaboration">Brand Collaboration</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="userMessage">Problem or Message Details</label>
+            <textarea id="userMessage" rows="3" placeholder="Tell us about your borewell depth, motor issue, or collaboration idea..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-whatsapp">Send details on WhatsApp ↗</button>
+          <p class="form-note">This opens WhatsApp (+91 8055 39 4747) with your details filled in. You can review before sending.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p><strong>JRB Pump Manufacture — BCA Motorwala</strong></p>
+      <p style="margin-top: 6px;">शेतकऱ्यांसाठी मोटर माहिती · Pump Tips | Repair | Guide · Maharashtra</p>
+      <p style="margin-top: 10px; font-size: 0.8rem;">© 2026 JRB Pump Manufacture. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Floating Call & WhatsApp Buttons -->
+  <div class="floating-bar">
+    <a href="tel:+918055394747" class="float-btn float-call">☎ Call</a>
+    <a href="https://wa.me/918055394747?text=Namaskar%20JRB%20Pump%20Manufacture%20(BCA%20Motorwala)%2C%20mala%20pump%2Fmotor%20baddal%20mahiti%20havi%20aahe." target="_blank" class="float-btn float-wa">WhatsApp ↗</a>
+  </div>
+
+  <!-- WhatsApp Pre-fill Script -->
+  <script>
+    document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('userName').value.trim();
+      const location = document.getElementById('userLocation').value.trim();
+      const service = document.getElementById('serviceType').value;
+      const spec = document.getElementById('motorSpec').value;
+      const details = document.getElementById('userMessage').value.trim();
+
+      let message = `*Namaskar JRB Pump Manufacture (BCA Motorwala)* ⚡\n\n`;
+      message += `*Name:* ${name}\n`;
+      message += `*Location:* ${location}\n`;
+      message += `*Requirement:* ${service}\n`;
+      message += `*Motor / Category:* ${spec}\n`;
+      if (details) {
+        message += `*Details:* ${details}\n`;
+      }
+      message += `\nSent via JRB Pump Manufacture Website`;
+
+      const phoneNumber = '918055394747';
+      const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+      window.open(whatsappURL, '_blank');
+    });
+  </script>
+
+</body>
+</html>
