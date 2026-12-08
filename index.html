@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JRB Pump Manufacture — BCA Motorwala | Agricultural Motors & Guide</title>
+  <!-- Browser Tab Favicon -->
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -76,16 +79,12 @@
       gap: 10px;
     }
 
-    .brand-icon {
-      width: 40px;
-      height: 40px;
-      background: var(--accent);
-      color: #fff;
+    .brand-logo {
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      font-weight: 700;
+      object-fit: cover;
+      border: 1px solid var(--border);
     }
 
     .brand-text strong {
@@ -151,7 +150,7 @@
 
     /* Hero Section */
     .hero {
-      padding: 64px 0 48px;
+      padding: 56px 0 48px;
     }
 
     .hero-grid {
@@ -209,21 +208,32 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 28px;
+      padding: 24px;
       box-shadow: 0 18px 40px rgba(27, 36, 30, 0.06);
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: block;
     }
 
     .creator-badge {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 18px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .creator-badge h3 {
-      font-size: 1.65rem;
+      font-size: 1.55rem;
     }
 
     .pill {
@@ -238,26 +248,26 @@
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
     .stat-box {
       background: var(--bg);
-      padding: 14px 10px;
-      border-radius: 14px;
+      padding: 12px 8px;
+      border-radius: 12px;
       text-align: center;
       border: 1px solid var(--border);
     }
 
     .stat-box strong {
       display: block;
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       color: var(--accent);
     }
 
     .stat-box span {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
@@ -347,6 +357,97 @@
       font-size: 0.88rem;
       font-weight: 600;
       color: var(--accent);
+    }
+
+    /* Gallery Section */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .gallery-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+      border-color: var(--accent);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      background: var(--surface-alt);
+    }
+
+    .gallery-caption {
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 22, 18, 0.88);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-content {
+      max-width: 780px;
+      width: 100%;
+      background: var(--surface);
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .lightbox-content img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      background: #111;
+      display: block;
+    }
+
+    .lightbox-bar {
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+    }
+
+    .close-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
     }
 
     /* About Section */
@@ -579,17 +680,26 @@
       color: #0B2E16;
     }
 
-    @media (max-width: 880px) {
+    @media (max-width: 920px) {
       .hero-grid, .about-box, .contact-grid {
         grid-template-columns: 1fr;
       }
       .services-grid, .steps-grid {
         grid-template-columns: 1fr;
       }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
       .nav-links {
         display: none;
       }
       .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .gallery-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -601,7 +711,7 @@
   <header>
     <div class="container nav">
       <a href="#" class="brand">
-        <div class="brand-icon">⚡</div>
+        <img src="images/favicon.png" alt="JRB Logo" class="brand-logo" />
         <div class="brand-text">
           <strong>JRB Pump Manufacture</strong>
           <span>BCA MOTORWALA • @VLOGERR_RUSHI</span>
@@ -610,8 +720,8 @@
 
       <nav class="nav-links">
         <a href="#services">Services</a>
-        <a href="#about">About & Videos</a>
-        <a href="#process">How it works</a>
+        <a href="#work">Our Work</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -631,7 +741,7 @@
 
         <div class="hero-actions">
           <a href="#contact" class="btn btn-primary">Send Inquiry on WhatsApp ↗</a>
-          <a href="#services" class="btn btn-outline">Explore Services ↓</a>
+          <a href="#work" class="btn btn-outline">Explore Our Work ↓</a>
         </div>
 
         <div class="hero-tags">
@@ -642,6 +752,8 @@
       </div>
 
       <div class="hero-card">
+        <img src="images/hero.jpg" alt="JRB Pump Workshop" class="hero-photo" />
+
         <div class="creator-badge">
           <div>
             <small style="color: var(--muted); font-weight: 600;">DIGITAL CREATOR & MANUFACTURER</small>
@@ -664,10 +776,6 @@
             <span>Marathi Guide</span>
           </div>
         </div>
-
-        <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 16px;">
-          Watch step-by-step motor repair, starter panel wiring, and borewell pump tips on Instagram & YouTube.
-        </p>
 
         <div class="social-row">
           <a href="https://www.instagram.com/vlogerr_rushi" target="_blank" class="btn btn-outline">Instagram ↗</a>
@@ -736,6 +844,66 @@
       </div>
     </div>
   </section>
+
+  <!-- Gallery Section (A Look At Our Work) -->
+  <section id="work" style="padding-top: 10px;">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">A LOOK AT OUR WORK</span>
+        <h2>Built strong. <em>Tested in the field.</em></h2>
+        <p>Browse our JRB pumps, starter panels, and motor rewinding setups. Tap any photo to view it larger.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item" onclick="openLightbox('images/pump1.jpg', 'JRB Agricultural Submersible Pump')">
+          <img src="images/pump1.jpg" alt="JRB Submersible Pump" />
+          <div class="gallery-caption">
+            <span>JRB Submersible Pump</span>
+            <span>🔍</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox('images/panel.jpg', 'Starter & Auto-Switch Control Panel')">
+          <img src="images/panel.jpg" alt="Starter Control Panel" />
+          <div class="gallery-caption">
+            <span>Starter Control Panel</span>
+            <span>🔍</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox('images/winding.jpg', 'Heavy Copper Motor Rewinding')">
+          <img src="images/winding.jpg" alt="Motor Rewinding" />
+          <div class="gallery-caption">
+            <span>Copper Rewinding</span>
+            <span>🔍</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox('images/workshop.jpg', 'Pump Testing & Farmer Guidance')">
+          <img src="images/workshop.jpg" alt="Workshop Testing" />
+          <div class="gallery-caption">
+            <span>Workshop & Testing</span>
+            <span>🔍</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 26px;">
+        <a href="https://www.instagram.com/vlogerr_rushi" target="_blank" class="btn btn-outline">See more reels & photos on Instagram ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="Preview" />
+      <div class="lightbox-bar">
+        <span id="lightboxTitle"></span>
+        <button class="close-btn" onclick="document.getElementById('lightbox').classList.remove('active')">Close ✕</button>
+      </div>
+    </div>
+  </div>
 
   <!-- About & Content Hub -->
   <section id="about" style="padding-top: 10px;">
@@ -839,7 +1007,7 @@
         </div>
       </div>
 
-      <!-- Mauli Events Style Pre-filled WhatsApp Form -->
+      <!-- Pre-filled WhatsApp Form -->
       <div class="form-card">
         <h3>Send details on WhatsApp</h3>
         <p>Fill in your details below — we’ll prepare a ready message you can send directly on WhatsApp.</p>
@@ -909,8 +1077,20 @@
     <a href="https://wa.me/918055394747?text=Namaskar%20JRB%20Pump%20Manufacture%20(BCA%20Motorwala)%2C%20mala%20pump%2Fmotor%20baddal%20mahiti%20havi%20aahe." target="_blank" class="float-btn float-wa">WhatsApp ↗</a>
   </div>
 
-  <!-- WhatsApp Pre-fill Script -->
+  <!-- Scripts -->
   <script>
+    function openLightbox(src, title) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxTitle').textContent = title;
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox') {
+        document.getElementById('lightbox').classList.remove('active');
+      }
+    }
+
     document.getElementById('whatsappForm').addEventListener('submit', function(e) {
       e.preventDefault();
 
